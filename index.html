@@ -342,11 +342,10 @@ var FACTFILES = {
     f.docs.forEach(function(d,i){
       var t=document.createElement('button'); t.type='button'; t.className='ff-tab'+(i===0?' active':''); t.textContent=d.tab;
       var panel=document.createElement('div'); panel.className='ff-doc'+(i===0?' active':'');
-      panel.innerHTML='<div class="doctitle"></div><div class="docnote"></div><a class="ff-open" target="_blank" rel="noopener">Open the official document ↗</a><iframe class="ff-frame" loading="lazy" title="Official source document"></iframe>';
+      panel.innerHTML='<div class="doctitle"></div><div class="docnote"></div><a class="ff-open" target="_blank" rel="noopener">📄 Open the official document ↗</a><div class="docnote" style="margin-top:10px">Opens on the State of New York\'s own site — the original file, unaltered. Nothing here is re-typed by us.</div>';
       panel.querySelector('.doctitle').textContent=d.title;
       panel.querySelector('.docnote').textContent=d.note;
       var a=panel.querySelector('.ff-open'); a.href=d.url;
-      panel.querySelector('.ff-frame').src=d.url;
       t.addEventListener('click',function(){ tabs.querySelectorAll('.ff-tab').forEach(function(x){x.classList.remove('active');}); docs.querySelectorAll('.ff-doc').forEach(function(x){x.classList.remove('active');}); t.classList.add('active'); panel.classList.add('active'); });
       tabs.appendChild(t); docs.appendChild(panel);
     });
