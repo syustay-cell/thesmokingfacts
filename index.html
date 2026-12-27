@@ -87,6 +87,33 @@ footer h2{color:#fff;font-size:40px;text-transform:uppercase}
 .nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14px;padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
 .nav a:hover{background:var(--surface2)}
+
+.srcbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:48px;padding:12px 18px;border-radius:999px;border:1.5px solid var(--green);background:var(--green);color:#fff;font-weight:800;font-size:14px;letter-spacing:.02em;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+.srcbtn:hover{background:var(--green-dark)}
+.srcbtn.small{margin-top:10px;min-height:44px;padding:9px 14px;font-size:13px}
+.stat .srcbtn{margin-top:10px}
+.ff-overlay{position:fixed;inset:0;z-index:60;background:rgba(6,10,6,.72);display:none;align-items:flex-end;justify-content:center}
+.ff-overlay.open{display:flex}
+.ff-panel{background:var(--bg);color:var(--ink);width:100%;max-width:860px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:0 0 28px;box-shadow:0 -12px 48px rgba(0,0,0,.4)}
+@media(min-width:700px){.ff-overlay{align-items:center}.ff-panel{border-radius:22px}}
+.ff-head{position:sticky;top:0;background:var(--bg);padding:20px 22px 10px;border-bottom:1px solid var(--line);z-index:2}
+.ff-head h3{font-size:26px;text-transform:uppercase}
+.ff-close{float:right;min-height:44px;min-width:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.ff-guide{margin:16px 22px 0;background:var(--green-soft);border:1px solid var(--green);border-radius:16px;padding:16px 18px}
+.ff-guide b{font-family:Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:14px}
+.ff-guide ul{margin:10px 0 0;padding-left:18px}
+.ff-guide li{font-size:15px;margin-top:6px}
+.ff-guide mark{background:#ffe58a;color:#111;padding:0 3px;border-radius:3px}
+.ff-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:18px 22px 0}
+.ff-tab{min-height:48px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;cursor:pointer;font-size:14px}
+.ff-tab.active{background:var(--ink);color:var(--bg)}
+.ff-doc{padding:16px 22px 0;display:none}
+.ff-doc.active{display:block}
+.ff-doc .doctitle{font-weight:700;font-size:16px}
+.ff-doc .docnote{color:var(--muted);font-size:14px;margin-top:4px}
+.ff-open{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 22px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;text-decoration:none;margin-top:12px;font-size:15px}
+.ff-frame{width:100%;height:52vh;border:1px solid var(--line);border-radius:14px;margin-top:14px;background:var(--surface)}
+
 @media(max-width:820px){.hero-grid,.grid2,.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.recall{grid-template-columns:1fr}.calc{grid-template-columns:1fr}.hero{padding-top:36px}}
 </style>
 </head>
@@ -110,10 +137,10 @@ footer h2{color:#fff;font-size:40px;text-transform:uppercase}
 <a class="btn red" href="https://cannabis.ny.gov/report-an-incident" target="_blank" rel="noopener">Report an incident</a>
 </div>
 <div class="stats">
-<div class="stat"><strong>185 / 340</strong><span>failed lots were mold — NY's top test-failure reason</span></div>
+<div class="stat"><strong>185 / 340</strong><span>failed lots were mold — NY's top test-failure reason</span><button class="srcbtn small" data-file="mold" type="button">📄 THE FACT FILE</button></div>
 <div class="stat"><strong>54%</strong><span>of failed lots, Aspergillus — Oct 2023–Sep 2024</span></div>
-<div class="stat"><strong>55 lots</strong><span>in the Feb 26, 2026 Keystone recall</span></div>
-<div class="stat"><strong>85–115%</strong><span>label content must fall within label / COA — or be relabeled</span></div>
+<div class="stat"><strong>55 lots</strong><span>in the Feb 26, 2026 Keystone recall</span><button class="srcbtn small" data-file="keystone" type="button">📄 THE FACT FILE</button></div>
+<div class="stat"><strong>85–115%</strong><span>label content must fall within label / COA — or be relabeled</span><button class="srcbtn small" data-file="coa" type="button">📄 THE FACT FILE</button></div>
 </div>
 </div>
 <aside class="manifesto">
@@ -131,10 +158,10 @@ footer h2{color:#fff;font-size:40px;text-transform:uppercase}
 <section id="recalls"><div class="wrap">
 <div class="sec-head"><span class="label">01 — Recalls</span><h2>When the paperwork failed</h2><p>Recalls pulled directly from the record — dates, lot counts, and outcomes as reported. No added claims.</p></div>
 <div class="timeline">
-<article class="recall"><div><div class="date">FEB 26, 2026</div><span class="badge red">OCM Recall</span></div><div><h3>Keystone State Testing NY — 55 lots recalled</h3><p>OCM recall of Keystone State Testing NY products: <strong>55 lots</strong> — 54 lots with Aspergillus misreported, and 1 lot for cadmium.</p></div></article>
-<article class="recall"><div><div class="date">MAR 27, 2026</div><span class="badge green">Update</span></div><div><h3>3 lots removed after retesting</h3><p>The March 27 update removed 3 lots after retesting. The recall was precautionary — <strong>no adverse effects reported.</strong></p></div></article>
-<article class="recall"><div><div class="date">2025</div><span class="badge amber">Lab testing</span></div><div><h3>IndoGro &amp; East End Flower Farm</h3><p>2025 recalls for IndoGro and East End Flower Farm followed unreliable lab testing.</p></div></article>
-<article class="recall"><div><div class="date">OCT 2025 → JAN 2026</div><span class="badge amber">Legal outcome</span></div><div><h3>Omnium-linked recall — ordered, then vacated</h3><p>Recall ordered October 2025. Vacated December 9, 2025. Charges dismissed without prejudice January 7, 2026.</p></div></article>
+<article class="recall"><div><div class="date">FEB 26, 2026</div><span class="badge red">OCM Recall</span></div><div><h3>Keystone State Testing NY — 55 lots recalled</h3><p>OCM recall of Keystone State Testing NY products: <strong>55 lots</strong> — 54 lots with Aspergillus misreported, and 1 lot for cadmium.</p><button class="srcbtn" data-file="keystone" type="button">📄 OPEN THE FACT FILE</button></div></article>
+<article class="recall"><div><div class="date">MAR 27, 2026</div><span class="badge green">Update</span></div><div><h3>3 lots removed after retesting</h3><p>The March 27 update removed 3 lots after retesting. The recall was precautionary — <strong>no adverse effects reported.</strong></p><button class="srcbtn" data-file="keystone-update" type="button">📄 OPEN THE FACT FILE</button></div></article>
+<article class="recall"><div><div class="date">2025</div><span class="badge amber">Lab testing</span></div><div><h3>IndoGro &amp; East End Flower Farm</h3><p>2025 recalls for IndoGro and East End Flower Farm followed unreliable lab testing.</p><button class="srcbtn" data-file="indogro-eastend" type="button">📄 OPEN THE FACT FILE</button></div></article>
+<article class="recall"><div><div class="date">OCT 2025 → JAN 2026</div><span class="badge amber">Legal outcome</span></div><div><h3>Omnium-linked recall — ordered, then vacated</h3><p>Recall ordered October 2025. Vacated December 9, 2025. Charges dismissed without prejudice January 7, 2026.</p><button class="srcbtn" data-file="omnium" type="button">📄 OPEN THE FACT FILE</button></div></article>
 </div>
 <p class="small" style="margin-top:16px">Source note as published by the account: OCM records and the OCM 2024 Annual Report for the figures cited on this page.</p>
 </div></section>
@@ -144,7 +171,7 @@ footer h2{color:#fff;font-size:40px;text-transform:uppercase}
 <div class="sec-head"><span class="label">02 — Lab Reports / COA</span><h2>Read your lab report</h2><p>A Certificate of Analysis is not a gold star. It's a snapshot of one tested sample, on one day. Here's how to actually read it.</p></div>
 
 <div class="grid2">
-<div class="card"><h3>“Pass” does not mean zero</h3><p>“Pass” means <strong>under the state limit</strong> — not zero found. Read the actual result next to the limit, not just the word Pass.</p><p style="margin-top:10px">A passing COA covers <strong>the tested sample only</strong>. And a lab test is one day's snapshot — storage afterward can grow mold while the paperwork still says pass.</p></div>
+<div class="card"><h3>“Pass” does not mean zero</h3><p>“Pass” means <strong>under the state limit</strong> — not zero found. Read the actual result next to the limit, not just the word Pass.</p><p style="margin-top:10px">A passing COA covers <strong>the tested sample only</strong>. And a lab test is one day's snapshot — storage afterward can grow mold while the paperwork still says pass.</p><button class="srcbtn" data-file="coa" type="button">📄 OPEN THE FACT FILE</button></div>
 <div class="card"><h3>Match the COA in this order</h3><p>The package QR should lead to the COA. Check it in order:</p><ul><li><strong>1.</strong> Lot number — does it match your package?</li><li><strong>2.</strong> Sample type</li><li><strong>3.</strong> Report date</li><li><strong>4.</strong> Final status</li><li><strong>5.</strong> Contaminant results</li></ul></div>
 </div>
 
@@ -162,7 +189,7 @@ footer h2{color:#fff;font-size:40px;text-transform:uppercase}
 <label>COA / actual %<input id="actualPct" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 20"></label>
 <label>Within 85–115%? <input id="rangeOut" type="text" readonly placeholder="—"></label>
 </div>
-<p style="color:#c8d6c6;font-size:14px;margin:12px 0 0">Rule: label content must be within <strong>85%–115%</strong> of the label / COA or be relabeled.</p>
+<p style="color:#c8d6c6;font-size:14px;margin:12px 0 0">Rule: label content must be within <strong>85%–115%</strong> of the label / COA or be relabeled.</p><button class="srcbtn" data-file="testing-limits" type="button">📄 OPEN THE FACT FILE — TESTING LIMITS</button></div>
 </div>
 
 <div style="margin-top:22px">
@@ -186,6 +213,7 @@ footer h2{color:#fff;font-size:40px;text-transform:uppercase}
 <div class="card"><h3>Look</h3><p>White, fuzzy, or gray growth. That's different from sparkly crystals — trichomes sparkle; mold is fuzzy and dull.</p></div>
 <div class="card"><h3>Smell &amp; feel</h3><ul><li>Musty or hay-like smell</li><li>Damp buds</li><li>White / fuzzy / gray growth</li></ul><p style="margin-top:8px">If it looks and smells off, don't smoke it — keep it and follow the steps below.</p></div>
 </div>
+<button class="srcbtn" data-file="mold" type="button">📄 OPEN THE FACT FILE</button>
 <div class="alert" style="margin-top:18px"><strong>Why a “pass” isn't the whole story:</strong> a lab test is one day's snapshot. Storage afterward can grow mold while the paperwork says pass. Your eyes and nose at home are the last check.</div>
 </div></section>
 
@@ -194,7 +222,7 @@ footer h2{color:#fff;font-size:40px;text-transform:uppercase}
 <div class="sec-head"><span class="label">04 — Dates &amp; Labels</span><h2>“New drop” ≠ fresh</h2><p>Cannabis can be sold up to the printed expiration date. “New drop” can mean new to the shop — not fresh.</p></div>
 <div class="grid2">
 <div class="card"><h3>Compare three dates</h3><ul><li><strong>Harvest date</strong></li><li><strong>COA dates</strong> — when it was tested</li><li><strong>Packaging date</strong></li></ul><p style="margin-top:10px">If those dates tell different stories, believe the dates — not the display sign.</p></div>
-<div class="card"><h3>What a retail label must show</h3><ul><li>Lot ID</li><li>Expiration date</li><li>Processor contact</li><li>QR / barcode to the COA</li></ul><p style="margin-top:10px">Missing any of those? Photograph the label and keep the package.</p></div>
+<div class="card"><h3>What a retail label must show</h3><ul><li>Lot ID</li><li>Expiration date</li><li>Processor contact</li><li>QR / barcode to the COA</li></ul><p style="margin-top:10px">Missing any of those? Photograph the label and keep the package.</p><button class="srcbtn" data-file="labels" type="button">📄 OPEN THE FACT FILE</button></div>
 </div>
 </div></section>
 
@@ -205,7 +233,7 @@ footer h2{color:#fff;font-size:40px;text-transform:uppercase}
 <div class="step"><div><h3>Find the verification tool at the door</h3><p>The NYS Dispensary Verification Tool is posted at eye level, within 3 feet of the entrance.</p></div></div>
 <div class="step"><div><h3>Scan its QR</h3><p>Its QR opens OCM's official list. A shop not on the list isn't licensed.</p></div></div>
 <div class="step"><div><h3>Check the package</h3><p>Look for the NY universal symbol + the COA QR on the package itself.</p></div></div>
-</div>
+</div><button class="srcbtn" data-file="shop" type="button">📄 OPEN THE FACT FILE</button>
 </div></section>
 
 <!-- WRONG -->
@@ -213,7 +241,7 @@ footer h2{color:#fff;font-size:40px;text-transform:uppercase}
 <div class="sec-head"><span class="label">06 — If Something's Wrong</span><h2>Don't throw it out</h2><p>Keep the evidence. That's what makes a complaint — and a recall — possible.</p></div>
 <div class="grid2">
 <div class="card"><h3>Keep these three</h3><ul><li>The jar / package</li><li>The receipt</li><li>The lot number</li></ul><p style="margin-top:10px">You can return it <strong>even if opened</strong>.</p></div>
-<div class="card"><h3>Broken seal / wrong label</h3><ul><li>Save receipt + package</li><li>Photograph label, lot, and seal</li><li>Save the lab-report link</li></ul></div>
+<div class="card"><h3>Broken seal / wrong label</h3><ul><li>Save receipt + package</li><li>Photograph label, lot, and seal</li><li>Save the lab-report link</li></ul><button class="srcbtn" data-file="report" type="button">📄 OPEN THE FACT FILE</button></div>
 </div>
 <div class="ctas">
 <a class="btn red" href="https://cannabis.ny.gov/report-an-incident" target="_blank" rel="noopener">Report at cannabis.ny.gov/report-an-incident →</a>
@@ -229,6 +257,7 @@ footer h2{color:#fff;font-size:40px;text-transform:uppercase}
 <div class="proposal"><span class="badge amber">PROPOSAL</span><h3 style="margin-top:12px">60 days, then re-check</h3><p>60 days from final test to store — or re-check the product.</p></div>
 <div class="proposal"><span class="badge amber">PROPOSAL</span><h3 style="margin-top:12px">Dates before you buy</h3><p>Harvest and package dates shown before buying, not only after.</p></div>
 </div>
+<p class="small" style="margin-top:16px">These three are <strong>ours</strong> — Smoking Facts proposals, in our words. They carry no fact file because they are not facts yet. Everything else on this page opens its source document.</p>
 </div></section>
 
 </main>
@@ -257,5 +286,80 @@ footer h2{color:#fff;font-size:40px;text-transform:uppercase}
   boxes.forEach(function(b){ b.addEventListener('change',function(){ var n=document.querySelectorAll('#checklist input:checked').length; prog.textContent=n+' of 5 checked'+(n===5?' — you matched lot, status, and contaminants. That is the check.':' — this checklist lives only on this page, nothing is saved or sent.'); }); });
 })();
 </script>
+
+<div class="ff-overlay" id="ffOverlay" role="dialog" aria-modal="true" aria-labelledby="ffTitle">
+<div class="ff-panel">
+<div class="ff-head"><button class="ff-close" id="ffClose" type="button" aria-label="Close fact file">✕</button><span class="label">The Fact File</span><h3 id="ffTitle"></h3></div>
+<div class="ff-guide"><b>⭐ Key facts — highlighted by Smoking Facts</b><ul id="ffGuide"></ul></div>
+<div class="ff-tabs" id="ffTabs"></div>
+<div id="ffDocs"></div>
+<p class="small" style="padding:16px 22px 0">Documents open from the State of New York's own site (cannabis.ny.gov) — the original files, unaltered. Smoking Facts never re-types a record and calls it proof.</p>
+</div>
+</div>
+<script>
+var FACTFILES = {
+"keystone": {title: "Keystone State Testing NY — 55 lots recalled",
+ guide: ["Look for the heading <mark>“Keystone State Testing New York”</mark> on OCM's Past Recalls page.", "The page states <mark>54 product lots</mark> had Aspergillus results reported incorrectly — and <mark>1 lot</mark> had a cadmium result reported incorrectly.", "Dated <mark>Issued: February 26, 2026</mark> — with the full lot-by-lot table under it."],
+ docs: [{tab: "OCM Past Recalls", title: "OCM — Past Recalls (official page)", url: "https://cannabis.ny.gov/past-recalls", note: "The State's own completed-recall record. The Keystone entry carries the lot table."}]},
+"keystone-update": {title: "March 27, 2026 update — 3 lots removed",
+ guide: ["Same official page, same Keystone heading — it opens with <mark>“Update: March 27, 2026.”</mark>", "Following retesting and passing COAs, <mark>3 products were removed</mark> from the recall — the page names each one and its lot number.", "OCM called the recall <mark>precautionary</mark> and said it had received <mark>no reports of adverse effects</mark>."],
+ docs: [{tab: "OCM Past Recalls", title: "OCM — Past Recalls (official page)", url: "https://cannabis.ny.gov/past-recalls", note: "The update sits at the top of the Keystone entry."}]},
+"indogro-eastend": {title: "IndoGro & East End Flower Farm — 2025 recalls",
+ guide: ["On OCM's Past Recalls page, find <mark>East End Flower Farm</mark> — its products are listed in the official recall record.", "These 2025 recalls followed <mark>unreliable lab testing</mark> — the same failure pattern as Keystone, a year earlier."],
+ docs: [{tab: "OCM Past Recalls", title: "OCM — Past Recalls (official page)", url: "https://cannabis.ny.gov/past-recalls", note: "The State's completed-recall archive — search the page for the farm names."}]},
+"omnium": {title: "Omnium — recall ordered, then vacated",
+ guide: ["Tab 1 is the <mark>actual court order</mark> (PDF): “That the Recall Order issued by the OCM on October 20, 2025, is <mark>vacated in its entirety</mark>.”", "Signed and dated <mark>December 9, 2025</mark> — Case / Inspection No. <mark>TPB-25-00012</mark>.", "Tab 2 is OCM's own case page for the matter, including the January 2026 withdrawal without prejudice."],
+ docs: [{tab: "The Court Order (PDF)", title: "OAH Order: Vacatur of the Recall Order — TPB-25-00012", url: "https://bn.cannabis.ny.gov/system/files/documents/2025/12/recall-order-vacatur-final.pdf", note: "The real document, straight from the State's server. Two pages — the whole order."},
+        {tab: "OCM Case Page", title: "OCM v. Omnium Health Inc. — OCM case page", url: "https://cannabis.ny.gov/ocm-vs-omnium-health-inc-and-gron-ny-llc-liberty-leaf-ny-llc", note: "The State's own page for the case and its decisions."}]},
+"coa": {title: "How to read a lab report (COA)",
+ guide: ["Tab 1 is OCM's own guide, <mark>“How to Read a Lab Certificate of Analysis.”</mark>", "Its rule, in the State's words: a contaminant above the limit = <mark>FAILED</mark>; below the limit = <mark>PASSED</mark> — and a product in a licensed shop should <mark>never show a FAILED</mark> result.", "Tab 2 is the State's Testing Limits document — Table 1 sets labeled potency variance at <mark>85–115%</mark> for adult-use (9 NYCRR §123.6)."],
+ docs: [{tab: "OCM COA Guide (PDF)", title: "OCM — How to Read a Lab Certificate of Analysis", url: "https://cannabis.ny.gov/system/files/documents/2023/04/ocm_howtoreadcoa_final.pdf", note: "The State's own consumer guide to the document every legal product carries."},
+        {tab: "Testing Limits", title: "OCM — Cannabis Testing Limits (Required Testing of Each Lot, rev. Feb 9, 2026)", url: "https://cannabis.ny.gov/laboratory-testing-limits", note: "The official limits document — Table 1 carries the 85–115% label rule."}]},
+"testing-limits": {title: "The 85–115% label rule — Testing Limits",
+ guide: ["This is the State's <mark>Testing Limits</mark> document — “Required Testing of Each Lot,” revised <mark>February 9, 2026</mark>.", "Table 1, Phytocannabinoid Profile: adult-use <mark>labeled potency variance is 85–115%</mark>, per 9 NYCRR §123.6.", "Outside that band, the product must be <mark>relabeled</mark> with the accurate content."],
+ docs: [{tab: "Testing Limits", title: "OCM — Cannabis Testing Limits (Required Testing of Each Lot, rev. Feb 9, 2026)", url: "https://cannabis.ny.gov/laboratory-testing-limits", note: "The official document behind the formula card and the label rule."}]},
+"mold": {title: "Mold — NY's #1 failure (185 of 340)",
+ guide: ["Tab 1 is OCM's <mark>2024 Annual Report</mark> — the figure lives in <mark>Table 12: Adult Use Cannabis Product Testing</mark> (Oct 1, 2023 – Sep 30, 2024): 185 of 340 failed lots failed for mold / Aspergillus.", "Tab 2 is the State's Testing Limits: total yeast & mold on flower is <mark>report-only</mark> — no pass/fail limit — while the four Aspergillus species must be <mark>“Absent.”</mark>"],
+ docs: [{tab: "2024 Annual Report", title: "OCM — 2024 Annual Report", url: "https://cannabis.ny.gov/ocm-annual-report-2024", note: "The State's annual report page — open the report and go to Table 12."},
+        {tab: "Testing Limits", title: "OCM — Cannabis Testing Limits (rev. Feb 9, 2026)", url: "https://cannabis.ny.gov/laboratory-testing-limits", note: "Tables 2–3 carry the microbial limits — report-only yeast & mold, Aspergillus absent."}]},
+"labels": {title: "What a label must show — Part 128",
+ guide: ["This is OCM's <mark>Part 128: Packaging & Labeling Guidance</mark> — the State's own page for the labeling rules.", "It lists the <mark>required label information</mark> — potency, ingredients, warnings, the universal symbol — and the retail-package checklists.", "Part 128 does <mark>not</mark> require harvest or packaging dates on the label — which is exactly why “new drop” proves nothing."],
+ docs: [{tab: "Part 128 Guidance", title: "OCM — Part 128: Packaging & Labeling Guidance", url: "https://cannabis.ny.gov/node/9696", note: "The State's guidance page, with the full Part 128 & 129 regulation PDF linked on it."}]},
+"shop": {title: "Check the shop — the State's list",
+ guide: ["This is OCM's <mark>Dispensary Location Verification</mark> page — the official list the door QR opens.", "The State's words: “All regulated, licensed dispensaries must post the <mark>Dispensary Verification Tool</mark> near their main entrance.”", "Find the shop's <mark>exact name and address</mark> on the list. Not on the list = not licensed."],
+ docs: [{tab: "OCM Verification List", title: "OCM — Dispensary Location Verification", url: "https://cannabis.ny.gov/dispensary-location-verification", note: "The live official list — it changes as shops open, so it is the check that counts."}]},
+"report": {title: "Report a problem — OCM's incident form",
+ guide: ["This button opens the State's <mark>official incident report form</mark> — the same form linked in our bio since day one.", "File with the <mark>lot number</mark>, the receipt, and photos of the label and seal — that's what makes a complaint actionable."],
+ docs: [{tab: "OCM Incident Form", title: "OCM — Report an Incident", url: "https://cannabis.ny.gov/report-an-incident", note: "The State's form. Poison Center: (800) 222-1222 — emergencies: 911."}]}
+};
+(function(){
+  var overlay=document.getElementById('ffOverlay'), title=document.getElementById('ffTitle'),
+      guide=document.getElementById('ffGuide'), tabs=document.getElementById('ffTabs'), docs=document.getElementById('ffDocs');
+  function openFile(key){
+    var f=FACTFILES[key]; if(!f) return;
+    title.textContent=f.title;
+    guide.innerHTML=f.guide.map(function(g){return '<li>'+g+'</li>';}).join('');
+    tabs.innerHTML=''; docs.innerHTML='';
+    f.docs.forEach(function(d,i){
+      var t=document.createElement('button'); t.type='button'; t.className='ff-tab'+(i===0?' active':''); t.textContent=d.tab;
+      var panel=document.createElement('div'); panel.className='ff-doc'+(i===0?' active':'');
+      panel.innerHTML='<div class="doctitle"></div><div class="docnote"></div><a class="ff-open" target="_blank" rel="noopener">Open the official document ↗</a><iframe class="ff-frame" loading="lazy" title="Official source document"></iframe>';
+      panel.querySelector('.doctitle').textContent=d.title;
+      panel.querySelector('.docnote').textContent=d.note;
+      var a=panel.querySelector('.ff-open'); a.href=d.url;
+      panel.querySelector('.ff-frame').src=d.url;
+      t.addEventListener('click',function(){ tabs.querySelectorAll('.ff-tab').forEach(function(x){x.classList.remove('active');}); docs.querySelectorAll('.ff-doc').forEach(function(x){x.classList.remove('active');}); t.classList.add('active'); panel.classList.add('active'); });
+      tabs.appendChild(t); docs.appendChild(panel);
+    });
+    overlay.classList.add('open'); document.body.style.overflow='hidden';
+  }
+  function closeFile(){ overlay.classList.remove('open'); document.body.style.overflow=''; docs.innerHTML=''; }
+  document.querySelectorAll('[data-file]').forEach(function(b){ b.addEventListener('click',function(){ openFile(b.getAttribute('data-file')); }); });
+  document.getElementById('ffClose').addEventListener('click',closeFile);
+  overlay.addEventListener('click',function(e){ if(e.target===overlay) closeFile(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeFile(); });
+})();
+</script>
+
 </body>
 </html>
